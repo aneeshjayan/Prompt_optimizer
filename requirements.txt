@@ -1,0 +1,9 @@
+torch
+transformers
+peft
+numpy
+accelerate
+bitsandbytes
+SpeechRecognition
+pyaudio
+datasets

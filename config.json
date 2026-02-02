@@ -1,0 +1,61 @@
+{
+  "models": {
+    "qwen_reasoning": {
+      "model_name": "Qwen/Qwen2.5-7B-Instruct",
+      "fine_tuned_path": "./models/qwen_reasoning_finetuned",
+      "max_length": 512,
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "do_sample": true
+    },
+    "phi_optimization": {
+      "model_name": "microsoft/Phi-3-mini-4k-instruct", 
+      "fine_tuned_path": "./models/phi_optimization_finetuned",
+      "max_length": 256,
+      "temperature": 0.2,
+      "top_p": 0.8,
+      "do_sample": true
+    }
+  },
+  "training": {
+    "qwen_config": {
+      "batch_size": 2,
+      "learning_rate": 2e-4,
+      "num_epochs": 2,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.1,
+      "gradient_accumulation_steps": 4
+    },
+    "phi_config": {
+      "batch_size": 4,
+      "learning_rate": 2e-4, 
+      "num_epochs": 3,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.1,
+      "gradient_accumulation_steps": 2
+    }
+  },
+  "datasets": {
+    "alpaca_size": 1000,
+    "openorca_size": 500,
+    "custom_intent_examples": 50,
+    "custom_optimization_examples": 50
+  },
+  "optimization": {
+    "target_reduction_percentage": 30,
+    "minimum_quality_score": 0.8,
+    "confidence_threshold": 0.7
+  },
+  "a2a_protocol": {
+    "coordination_timeout": 30,
+    "max_retries": 3,
+    "quality_check_enabled": true
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "prompt_optimizer.log"
+  }
+}
